@@ -26,12 +26,13 @@ import {
   FaXTwitter,
 } from "react-icons/fa6";
 
+
 export const NAV_LINKS = [
-  { label: "Home", href: "/", isActive: true },
-  { label: "Find Doctors", href: "/doctors", isActive: false },
-  { label: "Specialties", href: "/specialties", isActive: false },
-  { label: "About Us", href: "/about", isActive: false },
-  { label: "Contact", href: "/contact", isActive: false },
+  { label: "Home", href: "/" },
+  { label: "Find Doctors", href: "/doctors"},
+  { label: "Specialties", href: "/specialties"},
+  { label: "About Us", href: "/about"},
+  { label: "Contact", href: "/contact"},
 ];
 
 export const HERO_IMAGE = {
@@ -50,7 +51,8 @@ export const TRUST_INDICATORS = [
     id: "patients",
     label: "10K+ Patients",
     icon: Persons,
-    badgeClass: "bg-light-secondary-container text-light-on-secondary-container",
+    badgeClass:
+      "bg-light-secondary-container text-light-on-secondary-container",
   },
   {
     id: "specialties",
@@ -223,7 +225,8 @@ export const WHY_CHOOSE_FEATURES = [
     description:
       "Every physician passes board certification and license checks before listing.",
     icon: ShieldCheck,
-    iconBgClass: "bg-light-secondary-container text-light-on-secondary-container",
+    iconBgClass:
+      "bg-light-secondary-container text-light-on-secondary-container",
   },
   {
     id: "easy-booking",
@@ -247,7 +250,8 @@ export const WHY_CHOOSE_FEATURES = [
     description:
       "Timely SMS and email alerts so you never miss a consultation or follow-up.",
     icon: Bell,
-    iconBgClass: "bg-light-secondary-container text-light-on-secondary-container",
+    iconBgClass:
+      "bg-light-secondary-container text-light-on-secondary-container",
   },
 ];
 

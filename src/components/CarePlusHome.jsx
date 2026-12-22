@@ -31,8 +31,6 @@ export default function CarePlusHome() {
 
   return (
     <div className="min-h-screen flex flex-col">
-      <Navbar />
-
       <main id="top" className="flex-1">
         <HeroSection onSearch={handleSearch} />
         <SpecialtiesSection onSelectSpecialty={handleSelectSpecialty} />
@@ -45,8 +43,6 @@ export default function CarePlusHome() {
         <TestimonialsSection />
         <BookingCtaSection />
       </main>
-
-      <Footer />
     </div>
   );
 }

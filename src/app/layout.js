@@ -1,5 +1,7 @@
 import { Sora, Instrument_Sans, Red_Hat_Mono } from "next/font/google";
 import "./globals.css";
+import Navbar from "@/components/Homepage/Navbar";
+import Footer from "@/components/Homepage/Footer";
 
 const sora = Sora({
   subsets: ["latin"],
@@ -33,7 +35,9 @@ export default function RootLayout({ children }) {
       className={`${sora.variable} ${instrumentSans.variable} ${redHatMono.variable} scroll-smooth`}
     >
       <body className="min-h-screen bg-light-surface text-light-on-surface font-body antialiased flex flex-col">
-        {children}
+        <Navbar />
+        <main className="flex-1">{children}</main>
+        <Footer />
       </body>
     </html>
   );
