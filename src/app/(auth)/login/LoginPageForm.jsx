@@ -25,8 +25,8 @@ import {
 } from "@gravity-ui/icons";
 
 import { FcGoogle } from "react-icons/fc";
-import { FaApple } from "react-icons/fa";
 import BrandLogo from "@/components/BrandLogo";
+import { signIn } from "@/lib/auth-client";
 
 export default function LoginPageForm() {
   const router = useRouter();
@@ -57,10 +57,45 @@ export default function LoginPageForm() {
   };
 
   // Email and password login
-  const handleLogin = async (e) => {};
+  const handleLogin = async (e) => {
+    e.preventDefault();
+    setIsLoading(true);
+    setError("");
+    setSuccess("");
+    try {
+      const { data, error: authError } = await signIn.email({
+        email,
+        password,
+      });
+
+      if (authError) {
+        setError(authError.message || "Invalid email or password.");
+        return;
+      }
+
+      // --- Form Reset Logic on Success ---
+      setEmail("");
+      setPassword("");
+
+      setSuccess("Successfully signed in! Redirecting...");
+      setTimeout(() => {
+        router.push(redirectTo || "/");
+      }, 1000);
+    } catch (err) {
+      setError(err.message || "An unexpected error occurred.");
+      console.error(err);
+    } finally {
+      setIsLoading(false);
+    }
+  };
 
   // Social login
-  const handleSocialLogin = async (provider) => {};
+  const handleGoogleSignup = async () => {
+      setSocialLoading(true);
+      const data = await signIn.social({
+        provider: "google",
+      });
+    };
 
   return (
     <main className="relative flex min-h-screen flex-col overflow-hidden bg-[#FFF9F9]">
@@ -177,7 +212,7 @@ export default function LoginPageForm() {
             {success && (
               <div
                 role="status"
-                className="w-full rounded-lg border border-green-200 bg-green-50 p-3 text-[11px] font-medium text-green-700"
+                className="w-full rounded-lg border border-green-200 bg-green-50 p-3 text-[11px] font-medium text-green-500"
               >
                 {success}
               </div>
@@ -210,8 +245,8 @@ export default function LoginPageForm() {
               variant="outline"
               isDisabled={!!socialLoading}
               isLoading={socialLoading === "google"}
-              onPress={() => handleSocialLogin("google")}
-              className="h-[40px] rounded-xl border w-full border-[#E8DCDD] bg-white text-[11px] font-semibold text-[#342B2C] hover:bg-[#FFF8F8]"
+              onClick={handleGoogleSignup}
+              className="h-10 rounded-xl border w-full border-[#E8DCDD] bg-white text-[11px] font-semibold text-[#342B2C] hover:bg-[#FFF8F8]"
             >
               <FcGoogle size={17} />
               Google

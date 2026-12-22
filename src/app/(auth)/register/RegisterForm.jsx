@@ -1,4 +1,3 @@
-
 "use client";
 
 import { useEffect, useRef, useState } from "react";
@@ -18,6 +17,7 @@ import {
 import { FcGoogle } from "react-icons/fc";
 import { PiPhone } from "react-icons/pi";
 import { ImagePlus, Upload, X } from "lucide-react";
+import { signIn, signUp } from "@/lib/auth-client";
 
 const initialFormData = {
   fullName: "",
@@ -65,9 +65,7 @@ function Field({
           error ? "border-red-500" : "border-[#E8DAD7]"
         }`}
       >
-        {Icon && (
-          <Icon className="mr-2.5 size-4 shrink-0 text-[#9B8582]" />
-        )}
+        {Icon && <Icon className="mr-2.5 size-4 shrink-0 text-[#9B8582]" />}
 
         {children || (
           <input
@@ -82,9 +80,7 @@ function Field({
         )}
       </div>
 
-      {error && (
-        <p className="text-xs text-red-500">{error}</p>
-      )}
+      {error && <p className="text-xs text-red-500">{error}</p>}
     </div>
   );
 }
@@ -162,11 +158,7 @@ export default function RegisterForm() {
 
     if (!file) return;
 
-    const allowedTypes = [
-      "image/jpeg",
-      "image/png",
-      "image/webp",
-    ];
+    const allowedTypes = ["image/jpeg", "image/png", "image/webp"];
 
     if (!allowedTypes.includes(file.type)) {
       setErrors((prev) => ({
@@ -234,17 +226,13 @@ export default function RegisterForm() {
 
     if (!formData.email.trim()) {
       newErrors.email = "Email address is required.";
-    } else if (
-      !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(formData.email)
-    ) {
+    } else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(formData.email)) {
       newErrors.email = "Enter a valid email address.";
     }
 
     if (!formData.phone.trim()) {
       newErrors.phone = "Phone number is required.";
-    } else if (
-      !/^\+?[0-9\s-]{7,15}$/.test(formData.phone.trim())
-    ) {
+    } else if (!/^\+?[0-9\s-]{7,15}$/.test(formData.phone.trim())) {
       newErrors.phone = "Enter a valid phone number.";
     }
 
@@ -303,20 +291,21 @@ export default function RegisterForm() {
           {
             method: "POST",
             body: imageData,
-          }
+          },
         );
 
         const imgbbData = await imgbbResponse.json();
 
         if (!imgbbResponse.ok || !imgbbData.success) {
           throw new Error(
-            imgbbData.error?.message ||
-              "Profile image upload failed."
+            imgbbData.error?.message || "Profile image upload failed.",
           );
         }
 
         uploadedImageUrl = imgbbData.data.url;
       }
+
+      const status = "active";
 
       // Step 2: Prepare registration data
       const registrationData = {
@@ -330,22 +319,21 @@ export default function RegisterForm() {
           specialty: formData.specialty,
           licenseId: formData.licenseId.trim(),
         }),
+        status,
       };
 
-      console.log("Register data", registrationData)
+      console.log("Register data", registrationData);
 
       // Step 3: Register using Better Auth
-    //   const { data, error } = await signUp.email(registrationData);
+      const { data, error } = await signUp.email(registrationData);
 
-    //   if (error) {
-    //     throw new Error(
-    //       error.message || "Registration failed."
-    //     );
-    //   }
+      if (error) {
+        throw new Error(error.message || "Registration failed.");
+      }
 
-    //   if (!data) {
-    //     throw new Error("Account creation was not confirmed.");
-    //   }
+      if (!data) {
+        throw new Error("Account creation was not confirmed.");
+      }
 
       // Step 4: Reset form
       setFormData(initialFormData);
@@ -364,13 +352,10 @@ export default function RegisterForm() {
         router.push(redirectTo);
         router.refresh();
       }, 1000);
-
     } catch (error) {
       console.error("Registration error:", error);
 
-      setStatus(
-        error.message || "Something went wrong. Please try again."
-      );
+      setStatus(error.message || "Something went wrong. Please try again.");
     } finally {
       setLoading(false);
     }
@@ -379,12 +364,13 @@ export default function RegisterForm() {
   // Google signup
   const handleGoogleSignup = async () => {
     setSocialLoading(true);
-
+    const data = await signIn.social({
+      provider: "google",
+    });
   };
 
   return (
     <section className="w-full rounded-2xl border border-[#EADBD8] bg-white p-5 shadow-[0_12px_40px_rgba(65,25,22,0.06)] sm:p-8">
-
       {/* Heading */}
       <div className="mb-7 text-center">
         <h1 className="text-2xl font-bold tracking-tight text-[#251918] sm:text-3xl">
@@ -403,7 +389,6 @@ export default function RegisterForm() {
         </label>
 
         <div className="grid grid-cols-2 gap-3">
-
           {/* Patient */}
           <button
             type="button"
@@ -417,17 +402,13 @@ export default function RegisterForm() {
             <div className="mb-3 flex items-center justify-between">
               <Person
                 className={`size-5 ${
-                  role === "patient"
-                    ? "text-[#7D1017]"
-                    : "text-[#806D6A]"
+                  role === "patient" ? "text-[#7D1017]" : "text-[#806D6A]"
                 }`}
               />
 
               <span
                 className={`flex size-4 items-center justify-center rounded-full border ${
-                  role === "patient"
-                    ? "border-[#7D1017]"
-                    : "border-[#C7B8B5]"
+                  role === "patient" ? "border-[#7D1017]" : "border-[#C7B8B5]"
                 }`}
               >
                 {role === "patient" && (
@@ -436,13 +417,9 @@ export default function RegisterForm() {
               </span>
             </div>
 
-            <p className="text-sm font-bold text-[#251918]">
-              Patient
-            </p>
+            <p className="text-sm font-bold text-[#251918]">Patient</p>
 
-            <p className="mt-1 text-xs text-[#806D6A]">
-              Book & manage visits
-            </p>
+            <p className="mt-1 text-xs text-[#806D6A]">Book & manage visits</p>
           </button>
 
           {/* Doctor */}
@@ -458,17 +435,13 @@ export default function RegisterForm() {
             <div className="mb-3 flex items-center justify-between">
               <Stethoscope
                 className={`size-5 ${
-                  role === "doctor"
-                    ? "text-[#7D1017]"
-                    : "text-[#806D6A]"
+                  role === "doctor" ? "text-[#7D1017]" : "text-[#806D6A]"
                 }`}
               />
 
               <span
                 className={`flex size-4 items-center justify-center rounded-full border ${
-                  role === "doctor"
-                    ? "border-[#7D1017]"
-                    : "border-[#C7B8B5]"
+                  role === "doctor" ? "border-[#7D1017]" : "border-[#C7B8B5]"
                 }`}
               >
                 {role === "doctor" && (
@@ -477,9 +450,7 @@ export default function RegisterForm() {
               </span>
             </div>
 
-            <p className="text-sm font-bold text-[#251918]">
-              Doctor
-            </p>
+            <p className="text-sm font-bold text-[#251918]">Doctor</p>
 
             <p className="mt-1 text-xs text-[#806D6A]">
               Manage clinic & schedule
@@ -489,12 +460,7 @@ export default function RegisterForm() {
       </div>
 
       {/* Registration Form */}
-      <form
-        onSubmit={handleSubmit}
-        noValidate
-        className="space-y-4"
-      >
-
+      <form onSubmit={handleSubmit} noValidate className="space-y-4">
         {/* Full Name */}
         <Field
           label="Full Name"
@@ -567,7 +533,6 @@ export default function RegisterForm() {
         {/* Doctor Information */}
         {role === "doctor" && (
           <div className="space-y-4 border-t border-[#F0E5E2] pt-5">
-
             <div>
               <h3 className="text-sm font-bold text-[#251918]">
                 Professional Information
@@ -633,7 +598,6 @@ export default function RegisterForm() {
               >
                 {imagePreview ? (
                   <div className="flex flex-col items-center gap-3">
-
                     <div className="relative">
                       <img
                         src={imagePreview}
@@ -657,7 +621,8 @@ export default function RegisterForm() {
                       </p>
 
                       <p className="mt-1 text-xs text-[#806D6A]">
-                        {(formData.profileImage?.size / 1024 / 1024).toFixed(2)} MB
+                        {(formData.profileImage?.size / 1024 / 1024).toFixed(2)}{" "}
+                        MB
                       </p>
                     </div>
 
@@ -707,9 +672,7 @@ export default function RegisterForm() {
               </div>
 
               {errors.profileImage && (
-                <p className="text-xs text-red-500">
-                  {errors.profileImage}
-                </p>
+                <p className="text-xs text-red-500">{errors.profileImage}</p>
               )}
             </div>
           </div>
@@ -719,7 +682,7 @@ export default function RegisterForm() {
         {status && (
           <div
             role="status"
-            className="rounded-lg bg-[#1960A3]/5 px-3 py-2.5 text-xs text-[#1960A3]"
+            className="rounded-lg bg-green-100 px-3 py-2.5 text-xs text-green-500"
           >
             {status}
           </div>
@@ -744,9 +707,7 @@ export default function RegisterForm() {
       <div className="my-6 flex items-center gap-3">
         <div className="h-px flex-1 bg-[#EDE2DF]" />
 
-        <span className="text-xs text-[#A08E8A]">
-          OR CONTINUE WITH
-        </span>
+        <span className="text-xs text-[#A08E8A]">OR CONTINUE WITH</span>
 
         <div className="h-px flex-1 bg-[#EDE2DF]" />
       </div>

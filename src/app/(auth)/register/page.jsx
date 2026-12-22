@@ -1,6 +1,7 @@
-
 import Link from "next/link";
 import RegisterForm from "./RegisterForm";
+import BrandLogo from "@/components/BrandLogo";
+import { Suspense } from "react";
 
 export default function RegisterPage() {
   return (
@@ -25,21 +26,19 @@ export default function RegisterPage() {
 
       <main className="mx-auto flex w-full max-w-lg flex-col items-center gap-6 py-10">
         {/* Brand */}
-        <Link href="/" className="flex items-center gap-3">
-          <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#7D1017] text-2xl font-bold text-white">
-            +
-          </div>
-          <span className="text-2xl font-bold tracking-tight text-[#251918]">
-            CarePlus
-          </span>
-        </Link>
+        <div className=" inline-flex items-center justify-center">
+          <BrandLogo />
+        </div>
 
-        {/* Registration form */}
-        <RegisterForm />
+        <Suspense
+          fallback={<div className="text-center py-10">Loading...</div>}
+        >
+          <RegisterForm />
+        </Suspense>
 
         {/* Security note */}
         <div className="flex items-center justify-center gap-2 text-center text-xs text-[#58413F]">
-          <span className="text-lg text-[#1960A3]">✓</span>
+          <span className="text-lg text-light-secondary">✓</span>
           Protected by 256-bit encryption · HIPAA compliant
         </div>
       </main>
@@ -47,9 +46,14 @@ export default function RegisterPage() {
       {/* Footer */}
       <footer className="mx-auto w-full max-w-7xl text-center text-xs text-[#58413F]">
         © 2026 CarePlus Health Inc. ·
-        <Link href="/privacy" className="hover:text-[#7D1017]"> Privacy Policy</Link>
+        <Link href="/privacy" className="hover:text-[#7D1017]">
+          {" "}
+          Privacy Policy
+        </Link>
         {" · "}
-        <Link href="/terms" className="hover:text-[#7D1017]">Terms</Link>
+        <Link href="/terms" className="hover:text-[#7D1017]">
+          Terms
+        </Link>
       </footer>
     </div>
   );
