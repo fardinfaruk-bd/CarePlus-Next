@@ -1,11 +1,5 @@
-import React from 'react';
+import CarePlusHome from "@/components/CarePlusHome";
 
-const page = () => {
-  return (
-    <div>
-      Hello world
-    </div>
-  );
-};
-
-export default page;
+export default function HomePage() {
+  return <CarePlusHome />;
+}
