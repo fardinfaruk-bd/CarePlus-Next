@@ -47,7 +47,6 @@ export default function LoginPageForm() {
   const [isVisible, setIsVisible] = useState(false);
   const [isLoading, setIsLoading] = useState(false);
   const [socialLoading, setSocialLoading] = useState("");
-  const [rememberMe, setRememberMe] = useState(false);
 
   const [error, setError] = useState("");
   const [success, setSuccess] = useState("");
